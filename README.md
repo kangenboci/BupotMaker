@@ -15,23 +15,44 @@ Alat bantu otomatis berbasis Google Sheets untuk mengolah data pemotongan pajak 
 
 ## 🛠️ Tutorial Pemasangan Versi Gratis (Google Sheets Sidebar)
 
-1. **Salin Template Spreadsheet**
-   - Buka link Template Google Sheets Gratis *https://docs.google.com/spreadsheets/d/1LmxbyO3A9HSYg1_HLXtNo18onRf3JHkvgXHWZUH3KD8/edit?usp=sharing*.
-   - Klik menu **File → Make a copy (Buat salinan)** lalu simpan ke Google Drive kamu.
+Kamu bisa memilih salah satu dari **2 cara** di bawah ini:
 
-2. **Buka & Beri Izin Akses (Pertama Kali)**
-   - Refresh halaman spreadsheet salinan kamu.
-   - Klik menu **Pajak Coretax → Buka Sidebar** di bagian atas.
+### Opsi A: Salin Template Spreadsheet *(Direkomendasikan — Paling Cepat)*
+1. Buka link Template Google Sheets Gratis *https://docs.google.com/spreadsheets/d/1LmxbyO3A9HSYg1_HLXtNo18onRf3JHkvgXHWZUH3KD8/edit?usp=sharing*.
+2. Klik menu **File → Make a copy (Buat salinan)** lalu simpan ke Google Drive kamu.
+3. Lanjut ke langkah **Beri Izin Akses** di bawah.
+
+### Opsi B: Pasang Manual (Jika Tidak Ingin Copy Template)
+1. Buat **Google Sheets kosong baru** (atau buka spreadsheet kamu sendiri).
+2. Klik menu **Extensions (Ekstensi) → Apps Script**.
+3. **Tambahkan Library `PajakLib`:**
+   - Di panel sebelah kiri, klik ikon **`+`** di samping menu **Libraries**.
+   - Masukkan **Script ID** `PajakLib` berikut:
+     ```text
+     1MVi2aEkv_WNU6iByu2pDTBDoxSA03VskH_p9fVij63RH5srQPM3NF_WF
+     ```
+   - Klik **Look up**, pilih versi terbaru, pastikan **Identifier** tertulis **`PajakLib`**, lalu klik **Add**.
+4. **Salin Kode `Code.gs`:**
+   - Hapus isi default di file `Code.gs` pada editor Apps Script.
+   - *Copy-paste* isi file `Code.gs` dari repository ini ke dalamnya, lalu tekan **`Ctrl + S`** (Save).
+5. Tutup tab Apps Script dan **refresh** halaman Google Sheets kamu.
+
+---
+
+### Langkah Penggunaan (Setelah Opsi A atau B)
+
+1. **Beri Izin Akses (Pertama Kali)**
+   - Klik menu **Pajak Coretax → Buka Sidebar** di bagian atas spreadsheet.
    - Saat muncul jendela *Authorization Required*:
      1. Klik **OK / Continue** → pilih akun Google kamu.
      2. Klik **Advanced (Lanjutan)** → klik **Go to ... (unsafe)**.
      3. Klik **Allow (Izinkan)**.
 
-3. **Lengkapi Master Pegawai**
+2. **Lengkapi Master Pegawai**
    - Masukkan data pegawai pada sheet `Master_Pegawai`.
    - Buka Sidebar lalu klik tombol **Rapikan Master Pegawai** untuk melengkapi NPWP, ID TKU, PTKP default, dan menandai data duplikat.
 
-4. **Upload Data & Export XML**
+3. **Upload Data & Export XML**
    - Unggah file Excel bulanan melalui Sidebar, lalu cek **Log Upload** jika ada peringatan data.
    - Jalankan **Generate Laporan** dan unduh file **XML** untuk diunggah ke portal Coretax DJP.
 
